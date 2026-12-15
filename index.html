@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Bracket Standings</title>
+<style>
+:root{
+  --bg1:#0b1020;--bg2:#121a33;--card:#161f3d;--card2:#1c2748;--line:rgba(255,255,255,.08);
+  --text:#eef2ff;--muted:#97a3c7;--accent:#4f8cff;--gold:#ffc83d;--silver:#cfd6e6;--bronze:#e0905a;--good:#3ddc97;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{background:var(--bg1)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--text);min-height:100vh;
+  background:radial-gradient(1200px 600px at 80% -10%,#243b7a55,transparent),linear-gradient(180deg,var(--bg2),var(--bg1) 60%);
+}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 56px}
+header{text-align:center;margin-bottom:22px}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:var(--muted);font-weight:700}
+h1{margin:6px 0 4px;font-size:2rem;line-height:1.1;font-weight:800}
+.status{color:var(--muted);font-size:.95rem}
+.live{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:.78rem;color:var(--good);font-weight:600}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 #3ddc9788;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #3ddc9700}100%{box-shadow:0 0 0 0 #3ddc9700}}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 22px}
+.tab{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:9px 16px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;transition:.15s}
+.tab:hover{color:var(--text)}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;margin-bottom:22px}
+.pod{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px 10px 14px;text-align:center;position:relative;overflow:hidden}
+.pod.p1{padding-top:26px;padding-bottom:20px;border-color:#ffc83d66;box-shadow:0 10px 40px -12px #ffc83d55}
+.pod .medal{font-size:1.8rem;line-height:1}
+.pod.p1 .medal{font-size:2.3rem}
+.pod .nm{font-weight:700;margin:8px 0 2px;overflow-wrap:anywhere}
+.pod .pts{font-size:1.7rem;font-weight:800}
+.pod.p1 .pts{color:var(--gold);font-size:2.1rem}
+.pod .lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.top{display:flex;align-items:center;gap:12px}
+.rk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.85rem;background:var(--card2);color:var(--muted);flex:none}
+.rk.r1{background:var(--gold);color:#3a2b00}.rk.r2{background:var(--silver);color:#202636}.rk.r3{background:var(--bronze);color:#3a1d08}
+.nm2{flex:1;font-weight:700;overflow-wrap:anywhere}
+.tot{font-size:1.35rem;font-weight:800}
+.tot small{font-size:.65rem;color:var(--muted);font-weight:600;margin-left:3px;letter-spacing:.08em}
+.bar{display:flex;height:6px;border-radius:6px;overflow:hidden;background:var(--card2);margin:10px 0 8px}
+.bar span{display:block;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.72rem;color:var(--muted);background:var(--card2);border-radius:8px;padding:3px 8px}
+.chip b{color:var(--text)}
+.legend{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.legend h2{margin:0 0 10px;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.legend ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 14px}
+.legend li{display:flex;justify-content:space-between;font-size:.9rem;border-bottom:1px dashed var(--line);padding:4px 0}
+.legend li b{color:var(--accent)}
+.foot{text-align:center;color:var(--muted);font-size:.78rem;margin-top:18px}
+.err{background:#3a1620;border:1px solid #7a2a3c;color:#ffd5dc;border-radius:12px;padding:14px 16px;text-align:center}
+@media (max-width:520px){h1{font-size:1.6rem}.pod .pts{font-size:1.35rem}.pod.p1 .pts{font-size:1.7rem}.pod{padding-left:6px;padding-right:6px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Family Bracket Challenge</div>
+    <h1 id="title">Standings</h1>
+    <div class="status" id="status"></div>
+    <div class="live"><i></i><span id="updated">Loading…</span></div>
+  </header>
+  <div class="tabs" id="tabs"></div>
+  <div id="podium" class="podium"></div>
+  <div id="list" class="list"></div>
+  <div id="legend"></div>
+  <div class="foot">Standings refresh automatically.</div>
+</div>
+
+<script>
+var DATA = null;
+var currentIdx = 0;
+var COLORS = ["#4f8cff", "#7c5cff", "#3ddc97", "#ffc83d", "#ff7a59", "#e55cff"];
+
+function h(tag, cls, text) {
+  var el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function totalFor(p, rounds) {
+  var t = 0;
+  for (var i = 0; i < rounds.length; i++) t += (p.correct[i] || 0) * rounds[i].points;
+  return t + (p.bonus || 0);
+}
+
+function ranked(ev) {
+  var list = ev.players.map(function (p) {
+    return { p: p, total: totalFor(p, ev.rounds) };
+  });
+  list.sort(function (a, b) { return b.total - a.total || a.p.name.localeCompare(b.p.name); });
+  list.forEach(function (x, i) {
+    x.rank = (i > 0 && list[i - 1].total === x.total) ? list[i - 1].rank : i + 1;
+  });
+  return list;
+}
+
+function renderTabs() {
+  var box = document.getElementById("tabs");
+  box.textContent = "";
+  if (DATA.events.length < 2) return;
+  DATA.events.forEach(function (ev, i) {
+    var b = h("button", "tab" + (i === currentIdx ? " on" : ""), (ev.emoji ? ev.emoji + " " : "") + ev.name);
+    b.onclick = function () { currentIdx = i; try { location.hash = "event-" + (i + 1); } catch (e) {} render(); };
+    box.appendChild(b);
+  });
+}
+
+function render() {
+  var ev = DATA.events[currentIdx];
+  document.title = ev.name + " Standings";
+  document.getElementById("title").textContent = (ev.emoji ? ev.emoji + " " : "") + ev.name;
+  document.getElementById("status").textContent = ev.status || "";
+  document.getElementById("updated").textContent = ev.updated ? "Updated " + ev.updated : "Live standings";
+  renderTabs();
+
+  var rows = ranked(ev);
+  var max = Math.max.apply(null, rows.map(function (r) { return r.total; }).concat([1]));
+
+  // podium (top 3, only when someone has scored)
+  var pod = document.getElementById("podium");
+  pod.textContent = "";
+  var anyScore = rows.length && rows[0].total > 0;
+  if (anyScore && rows.length >= 3) {
+    var medals = ["🥇", "🥈", "🥉"];
+    [1, 0, 2].forEach(function (idx) {
+      var r = rows[idx];
+      var d = h("div", "pod p" + (idx + 1));
+      d.appendChild(h("div", "medal", medals[idx]));
+      d.appendChild(h("div", "nm", r.p.name));
+      d.appendChild(h("div", "pts", String(r.total)));
+      d.appendChild(h("div", "lbl", "points"));
+      pod.appendChild(d);
+    });
+  }
+  pod.style.display = pod.children.length ? "grid" : "none";
+
+  // list
+  var list = document.getElementById("list");
+  list.textContent = "";
+  rows.forEach(function (r) {
+    var row = h("div", "row");
+    var top = h("div", "top");
+    top.appendChild(h("div", "rk" + (anyScore && r.rank <= 3 ? " r" + r.rank : ""), String(r.rank)));
+    top.appendChild(h("div", "nm2", r.p.name));
+    var tot = h("div", "tot", String(r.total));
+    tot.appendChild(h("small", null, "PTS"));
+    top.appendChild(tot);
+    row.appendChild(top);
+
+    var bar = h("div", "bar");
+    ev.rounds.forEach(function (rd, i) {
+      var pts = (r.p.correct[i] || 0) * rd.points;
+      if (pts > 0) {
+        var s = h("span");
+        s.style.width = (pts / max * 100) + "%";
+        s.style.background = COLORS[i % COLORS.length];
+        bar.appendChild(s);
+      }
+    });
+    row.appendChild(bar);
+
+    var chips = h("div", "chips");
+    ev.rounds.forEach(function (rd, i) {
+      var c = h("span", "chip");
+      c.appendChild(document.createTextNode(rd.name + " "));
+      c.appendChild(h("b", null, String((r.p.correct[i] || 0) * rd.points)));
+      chips.appendChild(c);
+    });
+    if (r.p.bonus) {
+      var bc = h("span", "chip");
+      bc.appendChild(document.createTextNode("Bonus "));
+      bc.appendChild(h("b", null, String(r.p.bonus)));
+      chips.appendChild(bc);
+    }
+    row.appendChild(chips);
+    list.appendChild(row);
+  });
+
+  // legend
+  var lg = document.getElementById("legend");
+  lg.textContent = "";
+  var box = h("div", "legend");
+  box.appendChild(h("h2", null, "Points per correct pick"));
+  var ul = h("ul");
+  ev.rounds.forEach(function (rd) {
+    var li = h("li");
+    li.appendChild(h("span", null, rd.name));
+    li.appendChild(h("b", null, String(rd.points)));
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+  lg.appendChild(box);
+}
+
+function showError(msg) {
+  var l = document.getElementById("list");
+  l.textContent = "";
+  l.appendChild(h("div", "err", msg));
+  document.getElementById("updated").textContent = "Offline";
+}
+
+function load() {
+  fetch("data.json?t=" + Date.now())
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (d) {
+      DATA = d;
+      var m = /^#event-(\d+)$/.exec(location.hash || "");
+      if (m && !window.__hashApplied) { currentIdx = Math.min(parseInt(m[1], 10) - 1, d.events.length - 1); window.__hashApplied = true; }
+      if (currentIdx >= d.events.length) currentIdx = 0;
+      render();
+    })
+    .catch(function (e) {
+      if (!DATA) showError("Couldn't load the standings. Check that data.json is in the same folder as this page and is valid JSON.");
+    });
+}
+
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>

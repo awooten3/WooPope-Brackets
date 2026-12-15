@@ -1,0 +1,43 @@
+{
+  "events": [
+    {
+      "name": "College Football Playoff",
+      "emoji": "🏈",
+      "status": "Sample data: replace with your own",
+      "updated": "Dec 15, 2026",
+      "rounds": [
+        { "name": "First Round", "points": 1 },
+        { "name": "Quarterfinals", "points": 2 },
+        { "name": "Semifinals", "points": 4 },
+        { "name": "Championship", "points": 8 }
+      ],
+      "players": [
+        { "name": "Player A", "correct": [4, 3, 1, 0] },
+        { "name": "Player B", "correct": [3, 3, 2, 0] },
+        { "name": "Player C", "correct": [4, 2, 1, 0] },
+        { "name": "Player D", "correct": [2, 2, 1, 0] },
+        { "name": "Player E", "correct": [3, 1, 0, 0] },
+        { "name": "Player F", "correct": [2, 1, 1, 0] }
+      ]
+    },
+    {
+      "name": "March Madness",
+      "emoji": "🏀",
+      "status": "Sample data: starts in March",
+      "updated": "Dec 15, 2026",
+      "rounds": [
+        { "name": "Round of 64", "points": 1 },
+        { "name": "Round of 32", "points": 2 },
+        { "name": "Sweet 16", "points": 4 },
+        { "name": "Elite 8", "points": 8 },
+        { "name": "Final Four", "points": 16 },
+        { "name": "Championship", "points": 32 }
+      ],
+      "players": [
+        { "name": "Player A", "correct": [0, 0, 0, 0, 0, 0] },
+        { "name": "Player B", "correct": [0, 0, 0, 0, 0, 0] },
+        { "name": "Player C", "correct": [0, 0, 0, 0, 0, 0] }
+      ]
+    }
+  ]
+}
