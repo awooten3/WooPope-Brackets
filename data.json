@@ -72,10 +72,10 @@
           "round": 1,
           "label": "Fiesta Bowl",
           "teams": [
-            "Utah",
             {
               "winnerOf": "r1-mia"
-            }
+            },
+            "Utah"
           ],
           "when": "Wed, Dec 30 · 7:30 pm ET",
           "winner": ""
@@ -85,10 +85,10 @@
           "round": 1,
           "label": "Cotton Bowl",
           "teams": [
-            "Notre Dame",
             {
               "winnerOf": "r1-ten"
-            }
+            },
+            "Notre Dame"
           ],
           "when": "Fri, Jan 1 · 12:00 pm ET",
           "winner": ""
@@ -98,10 +98,10 @@
           "round": 1,
           "label": "Peach Bowl",
           "teams": [
-            "Georgia",
             {
               "winnerOf": "r1-byu"
-            }
+            },
+            "Georgia"
           ],
           "when": "Fri, Jan 1 · 4:00 pm ET",
           "winner": ""
@@ -111,10 +111,10 @@
           "round": 1,
           "label": "Rose Bowl",
           "teams": [
-            "Wake Forest",
             {
               "winnerOf": "r1-tex"
-            }
+            },
+            "Wake Forest"
           ],
           "when": "Fri, Jan 1 · 8:00 pm ET",
           "winner": ""
@@ -122,13 +122,13 @@
         {
           "id": "sf-a",
           "round": 2,
-          "label": "Orange Bowl (Peach vs. Rose winners)",
+          "label": "Orange Bowl (Rose vs. Peach winners)",
           "teams": [
             {
-              "winnerOf": "qf-peach"
+              "winnerOf": "qf-rose"
             },
             {
-              "winnerOf": "qf-rose"
+              "winnerOf": "qf-peach"
             }
           ],
           "when": "Thu, Jan 14 · 7:30 pm ET",
@@ -137,13 +137,13 @@
         {
           "id": "sf-b",
           "round": 2,
-          "label": "Sugar Bowl (Fiesta vs. Cotton winners)",
+          "label": "Sugar Bowl (Cotton vs. Fiesta winners)",
           "teams": [
             {
-              "winnerOf": "qf-fiesta"
+              "winnerOf": "qf-cotton"
             },
             {
-              "winnerOf": "qf-cotton"
+              "winnerOf": "qf-fiesta"
             }
           ],
           "when": "Fri, Jan 15 · 7:30 pm ET",

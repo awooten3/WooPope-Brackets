@@ -59,6 +59,22 @@ details.row summary::-webkit-details-marker{display:none}
 .bar{display:flex;height:6px;border-radius:6px;overflow:hidden;background:var(--card2);margin:10px 0 0}
 .bar span{display:block;height:100%}
 .picks{padding:2px 14px 14px;border-top:1px solid var(--line)}
+.bw{overflow-x:auto;margin-top:12px;-webkit-overflow-scrolling:touch}
+.bw svg{display:block;width:100%;min-width:560px;height:auto}
+.bw text{font-size:12px;fill:var(--text)}
+.bw .bh{font-size:11px;fill:var(--muted);font-weight:700}
+.bw path{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1}
+.bw .s-plain rect,.bw .s-lost rect,.bw .s-dead rect{fill:var(--card2);stroke:var(--line)}
+.bw .s-lost{opacity:.5}
+.bw .s-lost text,.bw .s-dead text{fill:var(--muted);text-decoration:line-through}
+.bw .s-hit rect{fill:#12362b;stroke:#2c8a65}.bw .s-hit text{fill:#b8f5da}
+.bw .s-miss rect{fill:#3a1620;stroke:#8a2c3f}.bw .s-miss text{fill:#ffb3c0;text-decoration:line-through}
+.bw .s-alive rect{fill:#1b2d57;stroke:#4f8cff}.bw .s-alive text{fill:#d6e4ff}
+.bw .s-none rect{fill:transparent;stroke:var(--line);stroke-dasharray:3 3}.bw .s-none text{fill:var(--muted)}
+.hint{display:none;font-size:.72rem;color:var(--muted);margin-top:6px}
+@media (max-width:640px){.hint{display:block}}
+.key{display:flex;flex-wrap:wrap;gap:12px;font-size:.72rem;color:var(--muted);margin-top:8px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .picks h3{margin:12px 0 6px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .pk{display:flex;flex-wrap:wrap;gap:6px}
 .p{font-size:.8rem;border-radius:8px;padding:4px 9px;background:var(--card2);border:1px solid transparent}
@@ -101,7 +117,7 @@ details.row summary::-webkit-details-marker{display:none}
   <div id="results"></div>
   <div id="legend"></div>
   <div id="warn"></div>
-  <div class="foot">Tap a name to see their picks. Standings refresh automatically.</div>
+  <div class="foot">Tap a name to see their bracket. Standings refresh automatically.</div>
 </div>
 
 <script>
@@ -173,6 +189,7 @@ function analyze(ev) {
     var earn = p.bonus || 0, max = p.bonus || 0;
     var byRound = ev.rounds.map(function () { return 0; });
     var items = ev.rounds.map(function () { return []; });
+    var byGame = {};
     ev.games.forEach(function (g) {
       var r = R[g.id], raw = picks[g.id], n = norm(raw), status = "none";
       var pts = ev.rounds[g.round].points;
@@ -185,12 +202,13 @@ function analyze(ev) {
       if (status === "hit") { earn += pts; max += pts; byRound[g.round] += pts; }
       if (status === "alive") max += pts;
       items[g.round].push({ text: n ? String(raw).trim() : "no pick", status: status });
+      byGame[g.id] = { text: n ? String(raw).trim() : "", status: status };
     });
     var champRaw = picks[finalGame.id];
     var champN = norm(champRaw);
     var champ = champN ? { text: String(champRaw).trim(), dead: !!elim[champN] } : null;
     var nopicks = Object.keys(picks).length === 0;
-    return { p: p, total: earn, max: max, byRound: byRound, items: items, champ: champ, nopicks: nopicks };
+    return { p: p, total: earn, max: max, byRound: byRound, items: items, byGame: byGame, champ: champ, nopicks: nopicks };
   });
 
   players.sort(function (a, b) { return (a.nopicks ? 1 : 0) - (b.nopicks ? 1 : 0) || b.total - a.total || b.max - a.max || a.p.name.localeCompare(b.p.name); });
@@ -213,6 +231,83 @@ function renderTabs() {
     b.onclick = function () { currentIdx = i; try { location.hash = "event-" + (i + 1); } catch (e) {} render(); };
     box.appendChild(b);
   });
+}
+
+/* ---------- bracket sheet for one player ---------- */
+function drawBracket(ev, A, pl) {
+  var NS = "http://www.w3.org/2000/svg", W = 104, H = 22, GX = 24, PITCH = 60, TOP = 24;
+  var G = A.G, yc = {}, leaf = 0;
+  function refsOf(g) {
+    return g.teams.filter(function (t) { return typeof t !== "string" && G[t.winnerOf]; })
+      .map(function (t) { return G[t.winnerOf]; });
+  }
+  function place(g) {
+    if (yc[g.id] != null) return yc[g.id];
+    var refs = refsOf(g);
+    if (!refs.length) { yc[g.id] = TOP + leaf * PITCH + H; leaf++; return yc[g.id]; }
+    var s = 0;
+    refs.forEach(function (rg) { s += place(rg); });
+    yc[g.id] = s / refs.length;
+    return yc[g.id];
+  }
+  var finalG = ev.games[ev.games.length - 1];
+  place(finalG);
+  ev.games.forEach(place);
+  var cols = ev.rounds.length + 1;
+  var totalW = cols * W + (cols - 1) * GX;
+  var totalH = TOP + Math.max(leaf, 1) * PITCH - 8;
+  var svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 " + totalW + " " + totalH);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", pl.p.name + "'s bracket picks");
+
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function colX(c) { return c * (W + GX); }
+  function line(x1, y1, x2, y2) {
+    var mx = (x1 + x2) / 2;
+    el("path", { d: "M" + x1 + " " + y1 + "H" + mx + "V" + y2 + "H" + x2 });
+  }
+  function slot(x, y, label, cls) {
+    var g = el("g", { "class": "s-" + cls });
+    el("rect", { x: x, y: y, width: W, height: H, rx: 4 }, g);
+    var shown = label.length > 14 ? label.slice(0, 13) + "…" : label;
+    var t = el("text", { x: x + 8, y: y + H / 2 + 4 }, g);
+    t.textContent = shown;
+    if (shown !== label) { var tt = el("title", {}, t); tt.textContent = label; }
+  }
+
+  ev.rounds.forEach(function (rd, i) {
+    var t = el("text", { x: colX(i) + W / 2, y: 13, "class": "bh", "text-anchor": "middle" });
+    t.textContent = rd.name;
+  });
+  var tc = el("text", { x: colX(cols - 1) + W / 2, y: 13, "class": "bh", "text-anchor": "middle" });
+  tc.textContent = "Champion";
+
+  ev.games.forEach(function (g) {
+    var x = colX(g.round), top = yc[g.id] - H, r = A.R[g.id];
+    g.teams.forEach(function (t, k) {
+      var sy = top + k * H;
+      if (typeof t === "string") {
+        var cls = "plain";
+        if (r.winner) cls = norm(t) === norm(r.winner) ? "plain" : "lost";
+        slot(x, sy, t, cls);
+      } else {
+        var info = pl.byGame[t.winnerOf] || { text: "", status: "none" };
+        slot(x, sy, info.text || "no pick", info.status);
+        var rg = G[t.winnerOf];
+        if (rg) line(colX(rg.round) + W, yc[rg.id], x, sy + H / 2);
+      }
+    });
+  });
+  var fx = colX(cols - 1), fi = pl.byGame[finalG.id] || { text: "", status: "none" };
+  line(colX(finalG.round) + W, yc[finalG.id], fx, yc[finalG.id]);
+  slot(fx, yc[finalG.id] - H / 2, fi.text || "no pick", fi.status);
+  return svg;
 }
 
 function slotText(slot) { return slot.name ? slot.name : (slot.pot.length ? slot.pot.join(" / ") : "TBD"); }
@@ -287,15 +382,22 @@ function render() {
     det.appendChild(sum);
 
     var pk = h("div", "picks");
-    ev.rounds.forEach(function (rd, i) {
-      pk.appendChild(h("h3", null, rd.name + " · " + r.byRound[i] + " pts"));
-      var line = h("div", "pk");
-      r.items[i].forEach(function (it) {
-        var mark = it.status === "hit" ? " ✓" : (it.status === "miss" ? " ✗" : "");
-        line.appendChild(h("span", "p " + it.status, it.text + mark));
-      });
-      pk.appendChild(line);
+    var scroller = h("div", "bw");
+    scroller.appendChild(drawBracket(ev, A, r));
+    pk.appendChild(scroller);
+    pk.appendChild(h("div", "hint", "Swipe sideways to see the full bracket →"));
+    var key = h("div", "key");
+    [["#2c8a65", "Correct"], ["#8a2c3f", "Wrong"], ["#4f8cff", "Still alive"], ["#5b6684", "Eliminated"]].forEach(function (k) {
+      var s = h("span");
+      var sw = h("i"); sw.style.background = k[0];
+      s.appendChild(sw); s.appendChild(document.createTextNode(k[1]));
+      key.appendChild(s);
     });
+    pk.appendChild(key);
+    var pts = h("div", "pk");
+    pts.style.marginTop = "10px";
+    ev.rounds.forEach(function (rd, i) { pts.appendChild(h("span", "p", rd.name + " " + r.byRound[i])); });
+    pk.appendChild(pts);
     det.appendChild(pk);
     list.appendChild(det);
   });
