@@ -189,14 +189,15 @@ function analyze(ev) {
     var champRaw = picks[finalGame.id];
     var champN = norm(champRaw);
     var champ = champN ? { text: String(champRaw).trim(), dead: !!elim[champN] } : null;
-    return { p: p, total: earn, max: max, byRound: byRound, items: items, champ: champ };
+    var nopicks = Object.keys(picks).length === 0;
+    return { p: p, total: earn, max: max, byRound: byRound, items: items, champ: champ, nopicks: nopicks };
   });
 
-  players.sort(function (a, b) { return b.total - a.total || b.max - a.max || a.p.name.localeCompare(b.p.name); });
+  players.sort(function (a, b) { return (a.nopicks ? 1 : 0) - (b.nopicks ? 1 : 0) || b.total - a.total || b.max - a.max || a.p.name.localeCompare(b.p.name); });
   var leader = players.length ? players[0].total : 0;
   players.forEach(function (x, i) {
-    x.rank = (i > 0 && players[i - 1].total === x.total) ? players[i - 1].rank : i + 1;
-    x.out = !complete && x.max < leader;
+    x.rank = (i > 0 && !x.nopicks && players[i - 1].total === x.total) ? players[i - 1].rank : i + 1;
+    x.out = !complete && !x.nopicks && x.max < leader;
     x.champion = complete && x.rank === 1;
   });
   return { players: players, R: R, G: G, problems: problems, complete: complete };
@@ -257,7 +258,7 @@ function render() {
     var det = h("details", "row");
     var sum = h("summary");
     var top = h("div", "top");
-    top.appendChild(h("div", "rk" + (anyScore && r.rank <= 3 ? " r" + r.rank : ""), String(r.rank)));
+    top.appendChild(h("div", "rk" + (anyScore && !r.nopicks && r.rank <= 3 ? " r" + r.rank : ""), r.nopicks ? "–" : String(r.rank)));
     var who = h("div", "who");
     who.appendChild(h("div", "nm2", r.p.name));
     var meta = h("div", "meta");
@@ -265,6 +266,7 @@ function render() {
     meta.appendChild(h("span", null, "Max " + r.max));
     if (r.champion) meta.appendChild(h("span", "badge crown", "CHAMPION"));
     if (r.out) meta.appendChild(h("span", "badge out", "OUT"));
+    if (r.nopicks) meta.appendChild(h("span", "badge out", "NO PICKS YET"));
     who.appendChild(meta);
     top.appendChild(who);
     var tot = h("div", "tot", String(r.total));

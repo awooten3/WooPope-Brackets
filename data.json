@@ -31,7 +31,7 @@
             "Boise State",
             "Texas"
           ],
-          "when": "Fri, Dec 18 · 8:00 pm ET",
+          "when": "Sat, Dec 19 · 3:30 pm ET",
           "winner": ""
         },
         {
@@ -42,7 +42,7 @@
             "Indiana",
             "BYU"
           ],
-          "when": "Sat, Dec 19 · 12:00 pm ET",
+          "when": "Fri, Dec 18 · 8:00 pm ET",
           "winner": ""
         },
         {
@@ -53,7 +53,7 @@
             "Iowa",
             "Tennessee"
           ],
-          "when": "Sat, Dec 19 · 3:30 pm ET",
+          "when": "Sat, Dec 19 · 12:00 pm ET",
           "winner": ""
         },
         {
@@ -122,7 +122,7 @@
         {
           "id": "sf-a",
           "round": 2,
-          "label": "Semifinal (Peach vs. Rose winners)",
+          "label": "Orange Bowl (Peach vs. Rose winners)",
           "teams": [
             {
               "winnerOf": "qf-peach"
@@ -131,13 +131,13 @@
               "winnerOf": "qf-rose"
             }
           ],
-          "when": "Jan 14 or 15 · 7:30 pm ET",
+          "when": "Thu, Jan 14 · 7:30 pm ET",
           "winner": ""
         },
         {
           "id": "sf-b",
           "round": 2,
-          "label": "Semifinal (Fiesta vs. Cotton winners)",
+          "label": "Sugar Bowl (Fiesta vs. Cotton winners)",
           "teams": [
             {
               "winnerOf": "qf-fiesta"
@@ -146,7 +146,7 @@
               "winnerOf": "qf-cotton"
             }
           ],
-          "when": "Jan 14 or 15 · 7:30 pm ET",
+          "when": "Fri, Jan 15 · 7:30 pm ET",
           "winner": ""
         },
         {
@@ -168,35 +168,132 @@
       "players": [
         {
           "name": "Libby",
-          "picks": {}
+          "picks": {
+            "r1-tex": "Texas",
+            "r1-byu": "BYU",
+            "r1-ten": "Tennessee",
+            "r1-mia": "Miami",
+            "qf-rose": "Wake Forest",
+            "qf-peach": "Georgia",
+            "qf-cotton": "Notre Dame",
+            "qf-fiesta": "Miami",
+            "sf-a": "Georgia",
+            "sf-b": "Notre Dame",
+            "final": "Georgia"
+          },
+          "tiebreaker": "21-19"
         },
         {
           "name": "Andrew",
-          "picks": {}
+          "picks": {
+            "r1-tex": "Texas",
+            "r1-byu": "BYU",
+            "r1-ten": "Tennessee",
+            "r1-mia": "Miami",
+            "qf-rose": "Texas",
+            "qf-peach": "Georgia",
+            "qf-cotton": "Notre Dame",
+            "qf-fiesta": "Miami",
+            "sf-a": "Georgia",
+            "sf-b": "Notre Dame",
+            "final": "Georgia"
+          }
         },
         {
           "name": "Maggie",
-          "picks": {}
+          "picks": {
+            "r1-tex": "Texas",
+            "r1-byu": "BYU",
+            "r1-ten": "Tennessee",
+            "r1-mia": "Miami",
+            "qf-rose": "Wake Forest",
+            "qf-peach": "Georgia",
+            "qf-cotton": "Notre Dame",
+            "qf-fiesta": "Utah",
+            "sf-a": "Georgia",
+            "sf-b": "Utah",
+            "final": "Georgia"
+          }
         },
         {
           "name": "Cade",
-          "picks": {}
+          "picks": {
+            "r1-tex": "Texas",
+            "r1-byu": "Indiana",
+            "r1-ten": "Tennessee",
+            "r1-mia": "Miami",
+            "qf-rose": "Texas",
+            "qf-peach": "Georgia",
+            "qf-cotton": "Notre Dame",
+            "qf-fiesta": "Utah",
+            "sf-a": "Georgia",
+            "sf-b": "Notre Dame",
+            "final": "Georgia"
+          }
         },
         {
           "name": "Coy",
-          "picks": {}
+          "picks": {
+            "r1-tex": "Texas",
+            "r1-byu": "Indiana",
+            "r1-ten": "Iowa",
+            "r1-mia": "Miami",
+            "qf-rose": "Texas",
+            "qf-peach": "Georgia",
+            "qf-cotton": "Notre Dame",
+            "qf-fiesta": "Miami",
+            "sf-a": "Georgia",
+            "sf-b": "Notre Dame",
+            "final": "Georgia"
+          }
         },
         {
           "name": "Heather",
-          "picks": {}
+          "picks": {
+            "r1-tex": "Texas",
+            "r1-byu": "BYU",
+            "r1-ten": "Tennessee",
+            "r1-mia": "Miami",
+            "qf-rose": "Texas",
+            "qf-peach": "Georgia",
+            "qf-cotton": "Tennessee",
+            "qf-fiesta": "Utah",
+            "sf-a": "Georgia",
+            "sf-b": "Utah",
+            "final": "Utah"
+          }
         },
         {
           "name": "Snow",
-          "picks": {}
+          "picks": {
+            "r1-tex": "Boise State",
+            "r1-byu": "BYU",
+            "r1-ten": "Tennessee",
+            "r1-mia": "Miami",
+            "qf-rose": "Wake Forest",
+            "qf-peach": "Georgia",
+            "qf-cotton": "Tennessee",
+            "qf-fiesta": "Miami",
+            "sf-a": "Georgia",
+            "sf-b": "Miami",
+            "final": "Miami"
+          }
         },
         {
           "name": "Scott",
-          "picks": {}
+          "picks": {
+            "r1-tex": "Texas",
+            "r1-byu": "BYU",
+            "r1-ten": "Iowa",
+            "r1-mia": "Texas Tech",
+            "qf-rose": "Wake Forest",
+            "qf-peach": "Georgia",
+            "qf-cotton": "Iowa",
+            "qf-fiesta": "Utah",
+            "sf-a": "Georgia",
+            "sf-b": "Utah",
+            "final": "Georgia"
+          }
         },
         {
           "name": "Cindy",
