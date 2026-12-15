@@ -7,7 +7,7 @@
 <style>
 :root{
   --bg1:#0b1020;--bg2:#121a33;--card:#161f3d;--card2:#1c2748;--line:rgba(255,255,255,.08);
-  --text:#eef2ff;--muted:#97a3c7;--accent:#4f8cff;--gold:#ffc83d;--silver:#cfd6e6;--bronze:#e0905a;--good:#3ddc97;
+  --text:#eef2ff;--muted:#97a3c7;--accent:#4f8cff;--gold:#ffc83d;--silver:#cfd6e6;--bronze:#e0905a;--good:#3ddc97;--bad:#ff6b81;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -30,7 +30,7 @@ h1{margin:6px 0 4px;font-size:2rem;line-height:1.1;font-weight:800}
 .tab:hover{color:var(--text)}
 .tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;margin-bottom:22px}
-.pod{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px 10px 14px;text-align:center;position:relative;overflow:hidden}
+.pod{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px 10px 14px;text-align:center}
 .pod.p1{padding-top:26px;padding-bottom:20px;border-color:#ffc83d66;box-shadow:0 10px 40px -12px #ffc83d55}
 .pod .medal{font-size:1.8rem;line-height:1}
 .pod.p1 .medal{font-size:2.3rem}
@@ -39,26 +39,51 @@ h1{margin:6px 0 4px;font-size:2rem;line-height:1.1;font-weight:800}
 .pod.p1 .pts{color:var(--gold);font-size:2.1rem}
 .pod .lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
 .list{display:flex;flex-direction:column;gap:10px}
-.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+details.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0}
+details.row[open]{border-color:#4f8cff66}
+details.row summary{list-style:none;cursor:pointer;padding:12px 14px}
+details.row summary::-webkit-details-marker{display:none}
 .top{display:flex;align-items:center;gap:12px}
 .rk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.85rem;background:var(--card2);color:var(--muted);flex:none}
 .rk.r1{background:var(--gold);color:#3a2b00}.rk.r2{background:var(--silver);color:#202636}.rk.r3{background:var(--bronze);color:#3a1d08}
-.nm2{flex:1;font-weight:700;overflow-wrap:anywhere}
-.tot{font-size:1.35rem;font-weight:800}
-.tot small{font-size:.65rem;color:var(--muted);font-weight:600;margin-left:3px;letter-spacing:.08em}
-.bar{display:flex;height:6px;border-radius:6px;overflow:hidden;background:var(--card2);margin:10px 0 8px}
+.who{flex:1;min-width:0}
+.nm2{font-weight:700;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:3px;font-size:.74rem;color:var(--muted)}
+.champ{background:var(--card2);border-radius:999px;padding:2px 9px}
+.champ.dead{text-decoration:line-through;opacity:.6}
+.badge{border-radius:999px;padding:2px 9px;font-weight:700;font-size:.68rem;letter-spacing:.06em}
+.badge.out{background:#3a1620;color:#ff9aab}
+.badge.crown{background:#3a2e0a;color:var(--gold)}
+.tot{font-size:1.35rem;font-weight:800;text-align:right;line-height:1.1}
+.tot small{display:block;font-size:.64rem;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.bar{display:flex;height:6px;border-radius:6px;overflow:hidden;background:var(--card2);margin:10px 0 0}
 .bar span{display:block;height:100%}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:.72rem;color:var(--muted);background:var(--card2);border-radius:8px;padding:3px 8px}
-.chip b{color:var(--text)}
-.legend{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.legend h2{margin:0 0 10px;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.picks{padding:2px 14px 14px;border-top:1px solid var(--line)}
+.picks h3{margin:12px 0 6px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pk{display:flex;flex-wrap:wrap;gap:6px}
+.p{font-size:.8rem;border-radius:8px;padding:4px 9px;background:var(--card2);border:1px solid transparent}
+.p.hit{background:#12362b;border-color:#2c8a65;color:#b8f5da}
+.p.miss{background:#3a1620;border-color:#8a2c3f;color:#ffb3c0;text-decoration:line-through}
+.p.dead{opacity:.45;text-decoration:line-through}
+.p.none{opacity:.5;font-style:italic}
+.sec{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.sec h2{margin:0 0 10px;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rd{font-size:.8rem;font-weight:700;color:var(--accent);margin:12px 0 6px}
+.rd:first-of-type{margin-top:0}
+.gm{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;padding:6px 0;border-bottom:1px dashed var(--line)}
+.gm:last-child{border-bottom:none}
+.gm .t{min-width:0;overflow-wrap:anywhere}
+.gm .w{color:var(--good);font-weight:700}
+.gm .l{color:var(--muted);text-decoration:line-through}
+.gm .when{color:var(--muted);font-size:.76rem;white-space:nowrap;text-align:right}
 .legend ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 14px}
 .legend li{display:flex;justify-content:space-between;font-size:.9rem;border-bottom:1px dashed var(--line);padding:4px 0}
 .legend li b{color:var(--accent)}
+.warn{margin-top:18px;background:#3a3010;border:1px solid #8a7420;color:#ffe9a6;border-radius:12px;padding:12px 14px;font-size:.82rem}
+.warn b{display:block;margin-bottom:4px}
 .foot{text-align:center;color:var(--muted);font-size:.78rem;margin-top:18px}
 .err{background:#3a1620;border:1px solid #7a2a3c;color:#ffd5dc;border-radius:12px;padding:14px 16px;text-align:center}
-@media (max-width:520px){h1{font-size:1.6rem}.pod .pts{font-size:1.35rem}.pod.p1 .pts{font-size:1.7rem}.pod{padding-left:6px;padding-right:6px}}
+@media (max-width:520px){h1{font-size:1.6rem}.pod .pts{font-size:1.35rem}.pod.p1 .pts{font-size:1.7rem}.pod{padding-left:6px;padding-right:6px}.gm{flex-direction:column;gap:2px}.gm .when{text-align:left}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -73,13 +98,14 @@ h1{margin:6px 0 4px;font-size:2rem;line-height:1.1;font-weight:800}
   <div class="tabs" id="tabs"></div>
   <div id="podium" class="podium"></div>
   <div id="list" class="list"></div>
+  <div id="results"></div>
   <div id="legend"></div>
-  <div class="foot">Standings refresh automatically.</div>
+  <div id="warn"></div>
+  <div class="foot">Tap a name to see their picks. Standings refresh automatically.</div>
 </div>
 
 <script>
-var DATA = null;
-var currentIdx = 0;
+var DATA = null, currentIdx = 0, LAST_MODIFIED = null;
 var COLORS = ["#4f8cff", "#7c5cff", "#3ddc97", "#ffc83d", "#ff7a59", "#e55cff"];
 
 function h(tag, cls, text) {
@@ -88,24 +114,95 @@ function h(tag, cls, text) {
   if (text !== undefined) el.textContent = text;
   return el;
 }
+function norm(s) { return String(s == null ? "" : s).trim().toLowerCase(); }
 
-function totalFor(p, rounds) {
-  var t = 0;
-  for (var i = 0; i < rounds.length; i++) t += (p.correct[i] || 0) * rounds[i].points;
-  return t + (p.bonus || 0);
+/* ---------- scoring engine ---------- */
+function analyze(ev) {
+  var G = {}, R = {}, SP = {}, problems = [];
+  ev.games.forEach(function (g) { G[g.id] = g; });
+
+  function gname(g) { return g.label || g.id; }
+
+  function staticPot(g) {
+    if (SP[g.id]) return SP[g.id];
+    var out = [];
+    g.teams.forEach(function (t) {
+      if (typeof t === "string") out.push(t);
+      else if (G[t.winnerOf]) out = out.concat(staticPot(G[t.winnerOf]));
+    });
+    SP[g.id] = out;
+    return out;
+  }
+
+  function res(g) {
+    if (R[g.id]) return R[g.id];
+    var r = R[g.id] = { g: g, a: null, b: null, winner: null, loser: null, pot: [] };
+    var slots = g.teams.map(function (t) {
+      if (typeof t === "string") return { name: t, pot: [t] };
+      var rg = G[t.winnerOf];
+      if (!rg) { problems.push("Game \"" + gname(g) + "\" points to a game id that doesn't exist: " + t.winnerOf); return { name: null, pot: [] }; }
+      var rr = res(rg);
+      return { name: rr.winner, pot: rr.pot };
+    });
+    r.a = slots[0].name; r.b = slots[1].name;
+    r.pot = slots[0].pot.concat(slots[1].pot);
+    r.slotA = slots[0]; r.slotB = slots[1];
+    var w = g.winner && String(g.winner).trim() ? norm(g.winner) : "";
+    if (w) {
+      if (r.a && r.b) {
+        if (norm(r.a) === w) { r.winner = r.a; r.loser = r.b; }
+        else if (norm(r.b) === w) { r.winner = r.b; r.loser = r.a; }
+        else problems.push("Winner \"" + g.winner + "\" isn't playing in \"" + gname(g) + "\" (" + r.a + " vs " + r.b + "). Check the spelling.");
+      } else {
+        problems.push("A winner is entered for \"" + gname(g) + "\" before the earlier games feeding it are decided.");
+      }
+    }
+    if (r.winner) r.pot = [r.winner];
+    return r;
+  }
+
+  ev.games.forEach(res);
+  var elim = {};
+  ev.games.forEach(function (g) { var r = R[g.id]; if (r.loser) elim[norm(r.loser)] = 1; });
+
+  var finalGame = ev.games[ev.games.length - 1];
+  var complete = !!R[finalGame.id].winner;
+
+  var players = ev.players.map(function (p) {
+    var picks = p.picks || {};
+    var earn = p.bonus || 0, max = p.bonus || 0;
+    var byRound = ev.rounds.map(function () { return 0; });
+    var items = ev.rounds.map(function () { return []; });
+    ev.games.forEach(function (g) {
+      var r = R[g.id], raw = picks[g.id], n = norm(raw), status = "none";
+      var pts = ev.rounds[g.round].points;
+      if (n) {
+        var valid = staticPot(g).some(function (t) { return norm(t) === n; });
+        if (!valid) problems.push(p.name + "'s pick \"" + raw + "\" for \"" + gname(g) + "\" isn't one of the teams that can play in that game.");
+        if (r.winner) status = norm(r.winner) === n ? "hit" : "miss";
+        else status = (valid && !elim[n] && r.pot.some(function (t) { return norm(t) === n; })) ? "alive" : "dead";
+      }
+      if (status === "hit") { earn += pts; max += pts; byRound[g.round] += pts; }
+      if (status === "alive") max += pts;
+      items[g.round].push({ text: n ? String(raw).trim() : "no pick", status: status });
+    });
+    var champRaw = picks[finalGame.id];
+    var champN = norm(champRaw);
+    var champ = champN ? { text: String(champRaw).trim(), dead: !!elim[champN] } : null;
+    return { p: p, total: earn, max: max, byRound: byRound, items: items, champ: champ };
+  });
+
+  players.sort(function (a, b) { return b.total - a.total || b.max - a.max || a.p.name.localeCompare(b.p.name); });
+  var leader = players.length ? players[0].total : 0;
+  players.forEach(function (x, i) {
+    x.rank = (i > 0 && players[i - 1].total === x.total) ? players[i - 1].rank : i + 1;
+    x.out = !complete && x.max < leader;
+    x.champion = complete && x.rank === 1;
+  });
+  return { players: players, R: R, G: G, problems: problems, complete: complete };
 }
 
-function ranked(ev) {
-  var list = ev.players.map(function (p) {
-    return { p: p, total: totalFor(p, ev.rounds) };
-  });
-  list.sort(function (a, b) { return b.total - a.total || a.p.name.localeCompare(b.p.name); });
-  list.forEach(function (x, i) {
-    x.rank = (i > 0 && list[i - 1].total === x.total) ? list[i - 1].rank : i + 1;
-  });
-  return list;
-}
-
+/* ---------- rendering ---------- */
 function renderTabs() {
   var box = document.getElementById("tabs");
   box.textContent = "";
@@ -117,21 +214,28 @@ function renderTabs() {
   });
 }
 
+function slotText(slot) { return slot.name ? slot.name : (slot.pot.length ? slot.pot.join(" / ") : "TBD"); }
+
 function render() {
   var ev = DATA.events[currentIdx];
+  var A = analyze(ev);
   document.title = ev.name + " Standings";
   document.getElementById("title").textContent = (ev.emoji ? ev.emoji + " " : "") + ev.name;
   document.getElementById("status").textContent = ev.status || "";
-  document.getElementById("updated").textContent = ev.updated ? "Updated " + ev.updated : "Live standings";
+  var upd = "Live standings";
+  if (LAST_MODIFIED) {
+    try { upd = "Updated " + LAST_MODIFIED.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); } catch (e) {}
+  } else if (ev.updated) { upd = "Updated " + ev.updated; }
+  document.getElementById("updated").textContent = upd;
   renderTabs();
 
-  var rows = ranked(ev);
-  var max = Math.max.apply(null, rows.map(function (r) { return r.total; }).concat([1]));
+  var rows = A.players;
+  var maxTotal = Math.max.apply(null, rows.map(function (r) { return r.max; }).concat([1]));
+  var anyScore = rows.length && rows[0].total > 0;
 
-  // podium (top 3, only when someone has scored)
+  // podium
   var pod = document.getElementById("podium");
   pod.textContent = "";
-  var anyScore = rows.length && rows[0].total > 0;
   if (anyScore && rows.length >= 3) {
     var medals = ["🥇", "🥈", "🥉"];
     [1, 0, 2].forEach(function (idx) {
@@ -146,52 +250,84 @@ function render() {
   }
   pod.style.display = pod.children.length ? "grid" : "none";
 
-  // list
+  // leaderboard
   var list = document.getElementById("list");
   list.textContent = "";
   rows.forEach(function (r) {
-    var row = h("div", "row");
+    var det = h("details", "row");
+    var sum = h("summary");
     var top = h("div", "top");
     top.appendChild(h("div", "rk" + (anyScore && r.rank <= 3 ? " r" + r.rank : ""), String(r.rank)));
-    top.appendChild(h("div", "nm2", r.p.name));
+    var who = h("div", "who");
+    who.appendChild(h("div", "nm2", r.p.name));
+    var meta = h("div", "meta");
+    if (r.champ) meta.appendChild(h("span", "champ" + (r.champ.dead ? " dead" : ""), "🏆 " + r.champ.text));
+    meta.appendChild(h("span", null, "Max " + r.max));
+    if (r.champion) meta.appendChild(h("span", "badge crown", "CHAMPION"));
+    if (r.out) meta.appendChild(h("span", "badge out", "OUT"));
+    who.appendChild(meta);
+    top.appendChild(who);
     var tot = h("div", "tot", String(r.total));
-    tot.appendChild(h("small", null, "PTS"));
+    tot.appendChild(h("small", null, "POINTS"));
     top.appendChild(tot);
-    row.appendChild(top);
+    sum.appendChild(top);
 
     var bar = h("div", "bar");
     ev.rounds.forEach(function (rd, i) {
-      var pts = (r.p.correct[i] || 0) * rd.points;
-      if (pts > 0) {
+      if (r.byRound[i] > 0) {
         var s = h("span");
-        s.style.width = (pts / max * 100) + "%";
+        s.style.width = (r.byRound[i] / maxTotal * 100) + "%";
         s.style.background = COLORS[i % COLORS.length];
         bar.appendChild(s);
       }
     });
-    row.appendChild(bar);
+    sum.appendChild(bar);
+    det.appendChild(sum);
 
-    var chips = h("div", "chips");
+    var pk = h("div", "picks");
     ev.rounds.forEach(function (rd, i) {
-      var c = h("span", "chip");
-      c.appendChild(document.createTextNode(rd.name + " "));
-      c.appendChild(h("b", null, String((r.p.correct[i] || 0) * rd.points)));
-      chips.appendChild(c);
+      pk.appendChild(h("h3", null, rd.name + " · " + r.byRound[i] + " pts"));
+      var line = h("div", "pk");
+      r.items[i].forEach(function (it) {
+        var mark = it.status === "hit" ? " ✓" : (it.status === "miss" ? " ✗" : "");
+        line.appendChild(h("span", "p " + it.status, it.text + mark));
+      });
+      pk.appendChild(line);
     });
-    if (r.p.bonus) {
-      var bc = h("span", "chip");
-      bc.appendChild(document.createTextNode("Bonus "));
-      bc.appendChild(h("b", null, String(r.p.bonus)));
-      chips.appendChild(bc);
-    }
-    row.appendChild(chips);
-    list.appendChild(row);
+    det.appendChild(pk);
+    list.appendChild(det);
   });
+
+  // results
+  var rs = document.getElementById("results");
+  rs.textContent = "";
+  var sec = h("div", "sec");
+  sec.appendChild(h("h2", null, "Bracket & results"));
+  ev.rounds.forEach(function (rd, ri) {
+    sec.appendChild(h("div", "rd", rd.name));
+    ev.games.forEach(function (g) {
+      if (g.round !== ri) return;
+      var r = A.R[g.id];
+      var row = h("div", "gm");
+      var t = h("div", "t");
+      if (r.winner) {
+        t.appendChild(h("span", "w", r.winner + " ✓"));
+        t.appendChild(document.createTextNode(" over "));
+        t.appendChild(h("span", "l", r.loser));
+      } else {
+        t.appendChild(document.createTextNode((g.label ? g.label + ": " : "") + slotText(r.slotA) + " vs " + slotText(r.slotB)));
+      }
+      row.appendChild(t);
+      if (g.when && !r.winner) row.appendChild(h("div", "when", g.when));
+      sec.appendChild(row);
+    });
+  });
+  rs.appendChild(sec);
 
   // legend
   var lg = document.getElementById("legend");
   lg.textContent = "";
-  var box = h("div", "legend");
+  var box = h("div", "sec legend");
   box.appendChild(h("h2", null, "Points per correct pick"));
   var ul = h("ul");
   ev.rounds.forEach(function (rd) {
@@ -202,6 +338,16 @@ function render() {
   });
   box.appendChild(ul);
   lg.appendChild(box);
+
+  // data check
+  var wn = document.getElementById("warn");
+  wn.textContent = "";
+  if (A.problems.length) {
+    var w = h("div", "warn");
+    w.appendChild(h("b", null, "Data check: something in data.json needs a look"));
+    A.problems.slice(0, 6).forEach(function (m) { w.appendChild(h("div", null, "• " + m)); });
+    wn.appendChild(w);
+  }
 }
 
 function showError(msg) {
@@ -212,17 +358,27 @@ function showError(msg) {
 }
 
 function load() {
-  fetch("data.json?t=" + Date.now())
-    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  fetch("data.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      var lm = r.headers.get("Last-Modified");
+      LAST_MODIFIED = lm ? new Date(lm) : null;
+      return r.json();
+    })
     .then(function (d) {
       DATA = d;
       var m = /^#event-(\d+)$/.exec(location.hash || "");
       if (m && !window.__hashApplied) { currentIdx = Math.min(parseInt(m[1], 10) - 1, d.events.length - 1); window.__hashApplied = true; }
       if (currentIdx >= d.events.length) currentIdx = 0;
+      var openNames = [];
+      document.querySelectorAll("details.row[open] .nm2").forEach(function (n) { openNames.push(n.textContent); });
       render();
+      document.querySelectorAll("details.row").forEach(function (dt) {
+        if (openNames.indexOf(dt.querySelector(".nm2").textContent) >= 0) dt.open = true;
+      });
     })
     .catch(function (e) {
-      if (!DATA) showError("Couldn't load the standings. Check that data.json is in the same folder as this page and is valid JSON.");
+      if (!DATA) showError("Couldn't load the standings. Check that data.json is in the same folder as this page and is valid JSON (look for a missing comma or quote).");
     });
 }
 

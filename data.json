@@ -3,40 +3,205 @@
     {
       "name": "College Football Playoff",
       "emoji": "🏈",
-      "status": "Sample data: replace with your own",
-      "updated": "Dec 15, 2026",
+      "status": "2026-27 · First round starts Dec 18",
       "rounds": [
-        { "name": "First Round", "points": 1 },
-        { "name": "Quarterfinals", "points": 2 },
-        { "name": "Semifinals", "points": 4 },
-        { "name": "Championship", "points": 8 }
+        {
+          "name": "First Round",
+          "points": 2
+        },
+        {
+          "name": "Quarterfinals",
+          "points": 3
+        },
+        {
+          "name": "Semifinals",
+          "points": 6
+        },
+        {
+          "name": "Championship",
+          "points": 12
+        }
+      ],
+      "games": [
+        {
+          "id": "r1-tex",
+          "round": 0,
+          "label": "No. 12 Boise State at No. 5 Texas",
+          "teams": [
+            "Boise State",
+            "Texas"
+          ],
+          "when": "Fri, Dec 18 · 8:00 pm ET",
+          "winner": ""
+        },
+        {
+          "id": "r1-byu",
+          "round": 0,
+          "label": "No. 9 Indiana at No. 8 BYU",
+          "teams": [
+            "Indiana",
+            "BYU"
+          ],
+          "when": "Sat, Dec 19 · 12:00 pm ET",
+          "winner": ""
+        },
+        {
+          "id": "r1-ten",
+          "round": 0,
+          "label": "No. 11 Iowa at No. 6 Tennessee",
+          "teams": [
+            "Iowa",
+            "Tennessee"
+          ],
+          "when": "Sat, Dec 19 · 3:30 pm ET",
+          "winner": ""
+        },
+        {
+          "id": "r1-mia",
+          "round": 0,
+          "label": "No. 10 Texas Tech at No. 7 Miami",
+          "teams": [
+            "Texas Tech",
+            "Miami"
+          ],
+          "when": "Sat, Dec 19 · 7:30 pm ET",
+          "winner": ""
+        },
+        {
+          "id": "qf-fiesta",
+          "round": 1,
+          "label": "Fiesta Bowl",
+          "teams": [
+            "Utah",
+            {
+              "winnerOf": "r1-mia"
+            }
+          ],
+          "when": "Wed, Dec 30 · 7:30 pm ET",
+          "winner": ""
+        },
+        {
+          "id": "qf-cotton",
+          "round": 1,
+          "label": "Cotton Bowl",
+          "teams": [
+            "Notre Dame",
+            {
+              "winnerOf": "r1-ten"
+            }
+          ],
+          "when": "Fri, Jan 1 · 12:00 pm ET",
+          "winner": ""
+        },
+        {
+          "id": "qf-peach",
+          "round": 1,
+          "label": "Peach Bowl",
+          "teams": [
+            "Georgia",
+            {
+              "winnerOf": "r1-byu"
+            }
+          ],
+          "when": "Fri, Jan 1 · 4:00 pm ET",
+          "winner": ""
+        },
+        {
+          "id": "qf-rose",
+          "round": 1,
+          "label": "Rose Bowl",
+          "teams": [
+            "Wake Forest",
+            {
+              "winnerOf": "r1-tex"
+            }
+          ],
+          "when": "Fri, Jan 1 · 8:00 pm ET",
+          "winner": ""
+        },
+        {
+          "id": "sf-a",
+          "round": 2,
+          "label": "Semifinal (Peach vs. Rose winners)",
+          "teams": [
+            {
+              "winnerOf": "qf-peach"
+            },
+            {
+              "winnerOf": "qf-rose"
+            }
+          ],
+          "when": "Jan 14 or 15 · 7:30 pm ET",
+          "winner": ""
+        },
+        {
+          "id": "sf-b",
+          "round": 2,
+          "label": "Semifinal (Fiesta vs. Cotton winners)",
+          "teams": [
+            {
+              "winnerOf": "qf-fiesta"
+            },
+            {
+              "winnerOf": "qf-cotton"
+            }
+          ],
+          "when": "Jan 14 or 15 · 7:30 pm ET",
+          "winner": ""
+        },
+        {
+          "id": "final",
+          "round": 3,
+          "label": "National Championship",
+          "teams": [
+            {
+              "winnerOf": "sf-a"
+            },
+            {
+              "winnerOf": "sf-b"
+            }
+          ],
+          "when": "Mon, Jan 25 · 7:30 pm ET",
+          "winner": ""
+        }
       ],
       "players": [
-        { "name": "Player A", "correct": [4, 3, 1, 0] },
-        { "name": "Player B", "correct": [3, 3, 2, 0] },
-        { "name": "Player C", "correct": [4, 2, 1, 0] },
-        { "name": "Player D", "correct": [2, 2, 1, 0] },
-        { "name": "Player E", "correct": [3, 1, 0, 0] },
-        { "name": "Player F", "correct": [2, 1, 1, 0] }
-      ]
-    },
-    {
-      "name": "March Madness",
-      "emoji": "🏀",
-      "status": "Sample data: starts in March",
-      "updated": "Dec 15, 2026",
-      "rounds": [
-        { "name": "Round of 64", "points": 1 },
-        { "name": "Round of 32", "points": 2 },
-        { "name": "Sweet 16", "points": 4 },
-        { "name": "Elite 8", "points": 8 },
-        { "name": "Final Four", "points": 16 },
-        { "name": "Championship", "points": 32 }
-      ],
-      "players": [
-        { "name": "Player A", "correct": [0, 0, 0, 0, 0, 0] },
-        { "name": "Player B", "correct": [0, 0, 0, 0, 0, 0] },
-        { "name": "Player C", "correct": [0, 0, 0, 0, 0, 0] }
+        {
+          "name": "Libby",
+          "picks": {}
+        },
+        {
+          "name": "Andrew",
+          "picks": {}
+        },
+        {
+          "name": "Maggie",
+          "picks": {}
+        },
+        {
+          "name": "Cade",
+          "picks": {}
+        },
+        {
+          "name": "Coy",
+          "picks": {}
+        },
+        {
+          "name": "Heather",
+          "picks": {}
+        },
+        {
+          "name": "Snow",
+          "picks": {}
+        },
+        {
+          "name": "Scott",
+          "picks": {}
+        },
+        {
+          "name": "Cindy",
+          "picks": {}
+        }
       ]
     }
   ]
