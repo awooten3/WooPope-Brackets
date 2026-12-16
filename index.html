@@ -274,7 +274,10 @@ function renderChamps() {
     });
     box.appendChild(t);
   }
-  DATA.championships.forEach(function (c) {
+  var evs = DATA.championships.map(function (c, i) { return { c: c, i: i }; });
+  evs.sort(function (a, b) { return (b.c.results || []).length - (a.c.results || []).length || a.i - b.i; });
+  evs.forEach(function (o) {
+    var c = o.c;
     var card = h("div", "ch");
     card.appendChild(h("h3", "", (c.emoji ? c.emoji + " " : "") + c.event));
     var res = (c.results || []).slice().sort(function (a, b) { return b.year - a.year; });

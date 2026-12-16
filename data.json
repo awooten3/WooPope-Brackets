@@ -304,6 +304,32 @@
  ],
  "championships": [
   {
+   "event": "March Madness",
+   "emoji": "🏀",
+   "results": [
+    {
+     "year": 2026,
+     "winner": "Maggie"
+    },
+    {
+     "year": 2023,
+     "winner": "Andrew"
+    },
+    {
+     "year": 2022,
+     "winner": "Maggie"
+    },
+    {
+     "year": 2019,
+     "winner": "Andrew"
+    },
+    {
+     "year": 2018,
+     "winner": "Andrew"
+    }
+   ]
+  },
+  {
    "event": "NFL Playoffs",
    "emoji": "🏈",
    "results": [
@@ -360,32 +386,6 @@
     {
      "year": 2023,
      "winner": "Libby"
-    }
-   ]
-  },
-  {
-   "event": "March Madness",
-   "emoji": "🏀",
-   "results": [
-    {
-     "year": 2026,
-     "winner": "Maggie"
-    },
-    {
-     "year": 2023,
-     "winner": "Andrew"
-    },
-    {
-     "year": 2022,
-     "winner": "Maggie"
-    },
-    {
-     "year": 2019,
-     "winner": "Andrew"
-    },
-    {
-     "year": 2018,
-     "winner": "Andrew"
     }
    ]
   }
