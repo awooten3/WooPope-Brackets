@@ -1,305 +1,393 @@
 {
-  "events": [
+ "events": [
+  {
+   "name": "College Football Playoff",
+   "emoji": "🏈",
+   "status": "2026-27 · First round starts Dec 18",
+   "rounds": [
     {
-      "name": "College Football Playoff",
-      "emoji": "🏈",
-      "status": "2026-27 · First round starts Dec 18",
-      "rounds": [
-        {
-          "name": "First Round",
-          "points": 2
-        },
-        {
-          "name": "Quarterfinals",
-          "points": 3
-        },
-        {
-          "name": "Semifinals",
-          "points": 6
-        },
-        {
-          "name": "Championship",
-          "points": 12
-        }
-      ],
-      "games": [
-        {
-          "id": "r1-tex",
-          "round": 0,
-          "label": "No. 12 Boise State at No. 5 Texas",
-          "teams": [
-            "Boise State",
-            "Texas"
-          ],
-          "when": "Sat, Dec 19 · 3:30 pm ET",
-          "winner": ""
-        },
-        {
-          "id": "r1-byu",
-          "round": 0,
-          "label": "No. 9 Indiana at No. 8 BYU",
-          "teams": [
-            "Indiana",
-            "BYU"
-          ],
-          "when": "Fri, Dec 18 · 8:00 pm ET",
-          "winner": ""
-        },
-        {
-          "id": "r1-ten",
-          "round": 0,
-          "label": "No. 11 Iowa at No. 6 Tennessee",
-          "teams": [
-            "Iowa",
-            "Tennessee"
-          ],
-          "when": "Sat, Dec 19 · 12:00 pm ET",
-          "winner": ""
-        },
-        {
-          "id": "r1-mia",
-          "round": 0,
-          "label": "No. 10 Texas Tech at No. 7 Miami",
-          "teams": [
-            "Texas Tech",
-            "Miami"
-          ],
-          "when": "Sat, Dec 19 · 7:30 pm ET",
-          "winner": ""
-        },
-        {
-          "id": "qf-fiesta",
-          "round": 1,
-          "label": "Fiesta Bowl",
-          "teams": [
-            {
-              "winnerOf": "r1-mia"
-            },
-            "Utah"
-          ],
-          "when": "Wed, Dec 30 · 7:30 pm ET",
-          "winner": ""
-        },
-        {
-          "id": "qf-cotton",
-          "round": 1,
-          "label": "Cotton Bowl",
-          "teams": [
-            {
-              "winnerOf": "r1-ten"
-            },
-            "Notre Dame"
-          ],
-          "when": "Fri, Jan 1 · 12:00 pm ET",
-          "winner": ""
-        },
-        {
-          "id": "qf-peach",
-          "round": 1,
-          "label": "Peach Bowl",
-          "teams": [
-            {
-              "winnerOf": "r1-byu"
-            },
-            "Georgia"
-          ],
-          "when": "Fri, Jan 1 · 4:00 pm ET",
-          "winner": ""
-        },
-        {
-          "id": "qf-rose",
-          "round": 1,
-          "label": "Rose Bowl",
-          "teams": [
-            {
-              "winnerOf": "r1-tex"
-            },
-            "Wake Forest"
-          ],
-          "when": "Fri, Jan 1 · 8:00 pm ET",
-          "winner": ""
-        },
-        {
-          "id": "sf-a",
-          "round": 2,
-          "label": "Orange Bowl (Rose vs. Peach winners)",
-          "teams": [
-            {
-              "winnerOf": "qf-rose"
-            },
-            {
-              "winnerOf": "qf-peach"
-            }
-          ],
-          "when": "Thu, Jan 14 · 7:30 pm ET",
-          "winner": ""
-        },
-        {
-          "id": "sf-b",
-          "round": 2,
-          "label": "Sugar Bowl (Cotton vs. Fiesta winners)",
-          "teams": [
-            {
-              "winnerOf": "qf-cotton"
-            },
-            {
-              "winnerOf": "qf-fiesta"
-            }
-          ],
-          "when": "Fri, Jan 15 · 7:30 pm ET",
-          "winner": ""
-        },
-        {
-          "id": "final",
-          "round": 3,
-          "label": "National Championship",
-          "teams": [
-            {
-              "winnerOf": "sf-a"
-            },
-            {
-              "winnerOf": "sf-b"
-            }
-          ],
-          "when": "Mon, Jan 25 · 7:30 pm ET",
-          "winner": ""
-        }
-      ],
-      "players": [
-        {
-          "name": "Libby",
-          "picks": {
-            "r1-tex": "Texas",
-            "r1-byu": "BYU",
-            "r1-ten": "Tennessee",
-            "r1-mia": "Miami",
-            "qf-rose": "Wake Forest",
-            "qf-peach": "Georgia",
-            "qf-cotton": "Notre Dame",
-            "qf-fiesta": "Miami",
-            "sf-a": "Georgia",
-            "sf-b": "Notre Dame",
-            "final": "Georgia"
-          },
-          "tiebreaker": "21-19"
-        },
-        {
-          "name": "Andrew",
-          "picks": {
-            "r1-tex": "Texas",
-            "r1-byu": "BYU",
-            "r1-ten": "Tennessee",
-            "r1-mia": "Miami",
-            "qf-rose": "Texas",
-            "qf-peach": "Georgia",
-            "qf-cotton": "Notre Dame",
-            "qf-fiesta": "Miami",
-            "sf-a": "Georgia",
-            "sf-b": "Notre Dame",
-            "final": "Georgia"
-          }
-        },
-        {
-          "name": "Maggie",
-          "picks": {
-            "r1-tex": "Texas",
-            "r1-byu": "BYU",
-            "r1-ten": "Tennessee",
-            "r1-mia": "Miami",
-            "qf-rose": "Wake Forest",
-            "qf-peach": "Georgia",
-            "qf-cotton": "Notre Dame",
-            "qf-fiesta": "Utah",
-            "sf-a": "Georgia",
-            "sf-b": "Utah",
-            "final": "Georgia"
-          }
-        },
-        {
-          "name": "Cade",
-          "picks": {
-            "r1-tex": "Texas",
-            "r1-byu": "Indiana",
-            "r1-ten": "Tennessee",
-            "r1-mia": "Miami",
-            "qf-rose": "Texas",
-            "qf-peach": "Georgia",
-            "qf-cotton": "Notre Dame",
-            "qf-fiesta": "Utah",
-            "sf-a": "Georgia",
-            "sf-b": "Notre Dame",
-            "final": "Georgia"
-          }
-        },
-        {
-          "name": "Coy",
-          "picks": {
-            "r1-tex": "Texas",
-            "r1-byu": "Indiana",
-            "r1-ten": "Iowa",
-            "r1-mia": "Miami",
-            "qf-rose": "Texas",
-            "qf-peach": "Georgia",
-            "qf-cotton": "Notre Dame",
-            "qf-fiesta": "Miami",
-            "sf-a": "Georgia",
-            "sf-b": "Notre Dame",
-            "final": "Georgia"
-          }
-        },
-        {
-          "name": "Heather",
-          "picks": {
-            "r1-tex": "Texas",
-            "r1-byu": "BYU",
-            "r1-ten": "Tennessee",
-            "r1-mia": "Miami",
-            "qf-rose": "Texas",
-            "qf-peach": "Georgia",
-            "qf-cotton": "Tennessee",
-            "qf-fiesta": "Utah",
-            "sf-a": "Georgia",
-            "sf-b": "Utah",
-            "final": "Utah"
-          }
-        },
-        {
-          "name": "Snow",
-          "picks": {
-            "r1-tex": "Boise State",
-            "r1-byu": "BYU",
-            "r1-ten": "Tennessee",
-            "r1-mia": "Miami",
-            "qf-rose": "Wake Forest",
-            "qf-peach": "Georgia",
-            "qf-cotton": "Tennessee",
-            "qf-fiesta": "Miami",
-            "sf-a": "Georgia",
-            "sf-b": "Miami",
-            "final": "Miami"
-          }
-        },
-        {
-          "name": "Scott",
-          "picks": {
-            "r1-tex": "Texas",
-            "r1-byu": "BYU",
-            "r1-ten": "Iowa",
-            "r1-mia": "Texas Tech",
-            "qf-rose": "Wake Forest",
-            "qf-peach": "Georgia",
-            "qf-cotton": "Iowa",
-            "qf-fiesta": "Utah",
-            "sf-a": "Georgia",
-            "sf-b": "Utah",
-            "final": "Georgia"
-          }
-        },
-        {
-          "name": "Cindy",
-          "picks": {}
-        }
-      ]
+     "name": "First Round",
+     "points": 2
+    },
+    {
+     "name": "Quarterfinals",
+     "points": 3
+    },
+    {
+     "name": "Semifinals",
+     "points": 6
+    },
+    {
+     "name": "Championship",
+     "points": 12
     }
-  ]
+   ],
+   "games": [
+    {
+     "id": "r1-tex",
+     "round": 0,
+     "label": "No. 12 Boise State at No. 5 Texas",
+     "teams": [
+      "Boise State",
+      "Texas"
+     ],
+     "when": "Sat, Dec 19 · 3:30 pm ET",
+     "winner": ""
+    },
+    {
+     "id": "r1-byu",
+     "round": 0,
+     "label": "No. 9 Indiana at No. 8 BYU",
+     "teams": [
+      "Indiana",
+      "BYU"
+     ],
+     "when": "Fri, Dec 18 · 8:00 pm ET",
+     "winner": ""
+    },
+    {
+     "id": "r1-ten",
+     "round": 0,
+     "label": "No. 11 Iowa at No. 6 Tennessee",
+     "teams": [
+      "Iowa",
+      "Tennessee"
+     ],
+     "when": "Sat, Dec 19 · 12:00 pm ET",
+     "winner": ""
+    },
+    {
+     "id": "r1-mia",
+     "round": 0,
+     "label": "No. 10 Texas Tech at No. 7 Miami",
+     "teams": [
+      "Texas Tech",
+      "Miami"
+     ],
+     "when": "Sat, Dec 19 · 7:30 pm ET",
+     "winner": ""
+    },
+    {
+     "id": "qf-fiesta",
+     "round": 1,
+     "label": "Fiesta Bowl",
+     "teams": [
+      {
+       "winnerOf": "r1-mia"
+      },
+      "Utah"
+     ],
+     "when": "Wed, Dec 30 · 7:30 pm ET",
+     "winner": ""
+    },
+    {
+     "id": "qf-cotton",
+     "round": 1,
+     "label": "Cotton Bowl",
+     "teams": [
+      {
+       "winnerOf": "r1-ten"
+      },
+      "Notre Dame"
+     ],
+     "when": "Fri, Jan 1 · 12:00 pm ET",
+     "winner": ""
+    },
+    {
+     "id": "qf-peach",
+     "round": 1,
+     "label": "Peach Bowl",
+     "teams": [
+      {
+       "winnerOf": "r1-byu"
+      },
+      "Georgia"
+     ],
+     "when": "Fri, Jan 1 · 4:00 pm ET",
+     "winner": ""
+    },
+    {
+     "id": "qf-rose",
+     "round": 1,
+     "label": "Rose Bowl",
+     "teams": [
+      {
+       "winnerOf": "r1-tex"
+      },
+      "Wake Forest"
+     ],
+     "when": "Fri, Jan 1 · 8:00 pm ET",
+     "winner": ""
+    },
+    {
+     "id": "sf-a",
+     "round": 2,
+     "label": "Orange Bowl (Rose vs. Peach winners)",
+     "teams": [
+      {
+       "winnerOf": "qf-rose"
+      },
+      {
+       "winnerOf": "qf-peach"
+      }
+     ],
+     "when": "Thu, Jan 14 · 7:30 pm ET",
+     "winner": ""
+    },
+    {
+     "id": "sf-b",
+     "round": 2,
+     "label": "Sugar Bowl (Cotton vs. Fiesta winners)",
+     "teams": [
+      {
+       "winnerOf": "qf-cotton"
+      },
+      {
+       "winnerOf": "qf-fiesta"
+      }
+     ],
+     "when": "Fri, Jan 15 · 7:30 pm ET",
+     "winner": ""
+    },
+    {
+     "id": "final",
+     "round": 3,
+     "label": "National Championship",
+     "teams": [
+      {
+       "winnerOf": "sf-a"
+      },
+      {
+       "winnerOf": "sf-b"
+      }
+     ],
+     "when": "Mon, Jan 25 · 7:30 pm ET",
+     "winner": ""
+    }
+   ],
+   "players": [
+    {
+     "name": "Libby",
+     "picks": {
+      "r1-tex": "Texas",
+      "r1-byu": "BYU",
+      "r1-ten": "Tennessee",
+      "r1-mia": "Miami",
+      "qf-rose": "Wake Forest",
+      "qf-peach": "Georgia",
+      "qf-cotton": "Notre Dame",
+      "qf-fiesta": "Miami",
+      "sf-a": "Georgia",
+      "sf-b": "Notre Dame",
+      "final": "Georgia"
+     },
+     "tiebreaker": "21-19"
+    },
+    {
+     "name": "Andrew",
+     "picks": {
+      "r1-tex": "Texas",
+      "r1-byu": "BYU",
+      "r1-ten": "Tennessee",
+      "r1-mia": "Miami",
+      "qf-rose": "Texas",
+      "qf-peach": "Georgia",
+      "qf-cotton": "Notre Dame",
+      "qf-fiesta": "Miami",
+      "sf-a": "Georgia",
+      "sf-b": "Notre Dame",
+      "final": "Georgia"
+     }
+    },
+    {
+     "name": "Maggie",
+     "picks": {
+      "r1-tex": "Texas",
+      "r1-byu": "BYU",
+      "r1-ten": "Tennessee",
+      "r1-mia": "Miami",
+      "qf-rose": "Wake Forest",
+      "qf-peach": "Georgia",
+      "qf-cotton": "Notre Dame",
+      "qf-fiesta": "Utah",
+      "sf-a": "Georgia",
+      "sf-b": "Utah",
+      "final": "Georgia"
+     }
+    },
+    {
+     "name": "Cade",
+     "picks": {
+      "r1-tex": "Texas",
+      "r1-byu": "Indiana",
+      "r1-ten": "Tennessee",
+      "r1-mia": "Miami",
+      "qf-rose": "Texas",
+      "qf-peach": "Georgia",
+      "qf-cotton": "Notre Dame",
+      "qf-fiesta": "Utah",
+      "sf-a": "Georgia",
+      "sf-b": "Notre Dame",
+      "final": "Georgia"
+     }
+    },
+    {
+     "name": "Coy",
+     "picks": {
+      "r1-tex": "Texas",
+      "r1-byu": "Indiana",
+      "r1-ten": "Iowa",
+      "r1-mia": "Miami",
+      "qf-rose": "Texas",
+      "qf-peach": "Georgia",
+      "qf-cotton": "Notre Dame",
+      "qf-fiesta": "Miami",
+      "sf-a": "Georgia",
+      "sf-b": "Notre Dame",
+      "final": "Georgia"
+     }
+    },
+    {
+     "name": "Heather",
+     "picks": {
+      "r1-tex": "Texas",
+      "r1-byu": "BYU",
+      "r1-ten": "Tennessee",
+      "r1-mia": "Miami",
+      "qf-rose": "Texas",
+      "qf-peach": "Georgia",
+      "qf-cotton": "Tennessee",
+      "qf-fiesta": "Utah",
+      "sf-a": "Georgia",
+      "sf-b": "Utah",
+      "final": "Utah"
+     }
+    },
+    {
+     "name": "Snow",
+     "picks": {
+      "r1-tex": "Boise State",
+      "r1-byu": "BYU",
+      "r1-ten": "Tennessee",
+      "r1-mia": "Miami",
+      "qf-rose": "Wake Forest",
+      "qf-peach": "Georgia",
+      "qf-cotton": "Tennessee",
+      "qf-fiesta": "Miami",
+      "sf-a": "Georgia",
+      "sf-b": "Miami",
+      "final": "Miami"
+     }
+    },
+    {
+     "name": "Scott",
+     "picks": {
+      "r1-tex": "Texas",
+      "r1-byu": "BYU",
+      "r1-ten": "Iowa",
+      "r1-mia": "Texas Tech",
+      "qf-rose": "Wake Forest",
+      "qf-peach": "Georgia",
+      "qf-cotton": "Iowa",
+      "qf-fiesta": "Utah",
+      "sf-a": "Georgia",
+      "sf-b": "Utah",
+      "final": "Georgia"
+     }
+    },
+    {
+     "name": "Cindy",
+     "picks": {}
+    }
+   ]
+  }
+ ],
+ "championships": [
+  {
+   "event": "NFL Playoffs",
+   "emoji": "🏈",
+   "results": [
+    {
+     "year": 2026,
+     "winner": "Maggie"
+    },
+    {
+     "year": 2025,
+     "winner": "Coy"
+    },
+    {
+     "year": 2024,
+     "winner": "Maggie"
+    },
+    {
+     "year": 2023,
+     "winner": "Maggie"
+    },
+    {
+     "year": 2022,
+     "winner": "Maggie"
+    }
+   ]
+  },
+  {
+   "event": "College Football Playoff",
+   "emoji": "🏈",
+   "results": [
+    {
+     "year": 2025,
+     "winner": "Cade"
+    },
+    {
+     "year": 2024,
+     "winner": "Libby"
+    }
+   ]
+  },
+  {
+   "event": "World Cup",
+   "emoji": "⚽",
+   "results": [
+    {
+     "year": 2026,
+     "winner": "Libby"
+    }
+   ]
+  },
+  {
+   "event": "Women's World Cup",
+   "emoji": "⚽",
+   "results": [
+    {
+     "year": 2023,
+     "winner": "Libby"
+    }
+   ]
+  },
+  {
+   "event": "March Madness",
+   "emoji": "🏀",
+   "results": [
+    {
+     "year": 2026,
+     "winner": "Maggie"
+    },
+    {
+     "year": 2023,
+     "winner": "Andrew"
+    },
+    {
+     "year": 2022,
+     "winner": "Maggie"
+    },
+    {
+     "year": 2019,
+     "winner": "Andrew"
+    },
+    {
+     "year": 2018,
+     "winner": "Andrew"
+    }
+   ]
+  }
+ ]
 }

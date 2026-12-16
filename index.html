@@ -29,6 +29,18 @@ h1{margin:6px 0 4px;font-size:2rem;line-height:1.1;font-weight:800}
 .tab{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:9px 16px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;transition:.15s}
 .tab:hover{color:var(--text)}
 .tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.ch{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.ch h3{margin:0 0 6px;font-size:1.05rem;font-weight:700}
+.chr{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.chr:first-of-type{border-top:0}
+.chr .yr{color:var(--muted);font-weight:600}
+.chr .wn{font-weight:700;text-align:right}
+.chr .wn.tbd{color:var(--muted);font-weight:500}
+.tally{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 20px}
+.tl{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem}
+.tl b{color:var(--gold);margin-left:4px}
+.tl.top{border-color:#ffc83d66}
 .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;margin-bottom:22px}
 .pod{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px 10px 14px;text-align:center}
 .pod.p1{padding-top:26px;padding-bottom:20px;border-color:#ffc83d66;box-shadow:0 10px 40px -12px #ffc83d55}
@@ -117,7 +129,8 @@ details.row summary::-webkit-details-marker{display:none}
   <div id="results"></div>
   <div id="legend"></div>
   <div id="warn"></div>
-  <div class="foot">Tap a name to see their bracket. Standings refresh automatically.</div>
+  <div id="champs"></div>
+  <div class="foot" id="foot">Tap a name to see their bracket. Standings refresh automatically.</div>
 </div>
 
 <script>
@@ -225,11 +238,53 @@ function analyze(ev) {
 function renderTabs() {
   var box = document.getElementById("tabs");
   box.textContent = "";
-  if (DATA.events.length < 2) return;
+  if (DATA.events.length < 2 && !hasCh()) return;
   DATA.events.forEach(function (ev, i) {
     var b = h("button", "tab" + (i === currentIdx ? " on" : ""), (ev.emoji ? ev.emoji + " " : "") + ev.name);
     b.onclick = function () { currentIdx = i; try { location.hash = "event-" + (i + 1); } catch (e) {} render(); };
     box.appendChild(b);
+  });
+  if (hasCh()) {
+    var c = h("button", "tab" + (currentIdx === CH() ? " on" : ""), "\uD83C\uDFC6 Champions");
+    c.onclick = function () { currentIdx = CH(); try { location.hash = "champions"; } catch (e) {} render(); };
+    box.appendChild(c);
+  }
+}
+function hasCh() { return !!(DATA && DATA.championships && DATA.championships.length); }
+function CH() { return DATA.events.length; }
+
+function renderChamps() {
+  var box = document.getElementById("champs");
+  box.textContent = "";
+  var counts = {};
+  DATA.championships.forEach(function (c) {
+    (c.results || []).forEach(function (r) {
+      String(r.winner || "").split(",").forEach(function (w) {
+        w = w.trim(); if (w) counts[w] = (counts[w] || 0) + 1;
+      });
+    });
+  });
+  var names = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); });
+  if (names.length) {
+    var t = h("div", "tally");
+    names.forEach(function (n, i) {
+      var p = h("span", "tl" + (counts[n] === counts[names[0]] ? " top" : ""), n);
+      p.appendChild(h("b", "", String(counts[n])));
+      t.appendChild(p);
+    });
+    box.appendChild(t);
+  }
+  DATA.championships.forEach(function (c) {
+    var card = h("div", "ch");
+    card.appendChild(h("h3", "", (c.emoji ? c.emoji + " " : "") + c.event));
+    var res = (c.results || []).slice().sort(function (a, b) { return b.year - a.year; });
+    res.forEach(function (r) {
+      var row = h("div", "chr");
+      row.appendChild(h("span", "yr", String(r.year)));
+      row.appendChild(h("span", "wn" + (r.winner ? "" : " tbd"), r.winner || "TBD"));
+      card.appendChild(row);
+    });
+    box.appendChild(card);
   });
 }
 
@@ -313,6 +368,22 @@ function drawBracket(ev, A, pl) {
 function slotText(slot) { return slot.name ? slot.name : (slot.pot.length ? slot.pot.join(" / ") : "TBD"); }
 
 function render() {
+  var isCh = hasCh() && currentIdx === CH();
+  ["podium", "list", "results", "legend", "warn"].forEach(function (id) { document.getElementById(id).style.display = isCh ? "none" : ""; });
+  document.getElementById("champs").textContent = "";
+  if (isCh) {
+    document.title = "Family Champions";
+    document.getElementById("title").textContent = "\uD83C\uDFC6 Champions";
+    document.getElementById("status").textContent = "Every first-place finish, newest first";
+    var u = "Live standings";
+    if (LAST_MODIFIED) { try { u = "Updated " + LAST_MODIFIED.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); } catch (e) {} }
+    document.getElementById("updated").textContent = u;
+    document.getElementById("foot").textContent = "First place only. Titles are counted at the top.";
+    renderTabs();
+    renderChamps();
+    return;
+  }
+  document.getElementById("foot").textContent = "Tap a name to see their bracket. Standings refresh automatically.";
   var ev = DATA.events[currentIdx];
   var A = analyze(ev);
   document.title = ev.name + " Standings";
@@ -473,7 +544,9 @@ function load() {
       DATA = d;
       var m = /^#event-(\d+)$/.exec(location.hash || "");
       if (m && !window.__hashApplied) { currentIdx = Math.min(parseInt(m[1], 10) - 1, d.events.length - 1); window.__hashApplied = true; }
-      if (currentIdx >= d.events.length) currentIdx = 0;
+      if (/^#champions$/.test(location.hash || "") && !window.__hashApplied && d.championships && d.championships.length) { currentIdx = d.events.length; window.__hashApplied = true; }
+      var maxIdx = d.events.length - 1 + ((d.championships && d.championships.length) ? 1 : 0);
+      if (currentIdx > maxIdx) currentIdx = 0;
       var openNames = [];
       document.querySelectorAll("details.row[open] .nm2").forEach(function (n) { openNames.push(n.textContent); });
       render();
