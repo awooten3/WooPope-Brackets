@@ -377,7 +377,7 @@ function render() {
   if (isCh) {
     document.title = "Family Champions";
     document.getElementById("title").textContent = "\uD83C\uDFC6 Champions";
-    document.getElementById("status").textContent = "Every first-place finish, newest first";
+    document.getElementById("status").textContent = "Every first-place finish, grouped by event";
     var u = "Live standings";
     if (LAST_MODIFIED) { try { u = "Updated " + LAST_MODIFIED.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); } catch (e) {} }
     document.getElementById("updated").textContent = u;
