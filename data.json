@@ -297,7 +297,19 @@
     },
     {
      "name": "Cindy",
-     "picks": {}
+     "picks": {
+      "r1-tex": "Texas",
+      "r1-byu": "Indiana",
+      "r1-ten": "Iowa",
+      "r1-mia": "Texas Tech",
+      "qf-rose": "Wake Forest",
+      "qf-peach": "Georgia",
+      "qf-cotton": "Notre Dame",
+      "qf-fiesta": "Texas Tech",
+      "sf-a": "Georgia",
+      "sf-b": "Notre Dame",
+      "final": "Notre Dame"
+     }
     }
    ]
   }
