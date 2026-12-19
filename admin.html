@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bracket admin</title>
+<style>
+:root{--bg:#0e1530;--card:#18224a;--card2:#1f2b5c;--line:#2c3a73;--text:#eef1ff;--muted:#9aa6d6;--accent:#4f8cff;--good:#3ddc97;--bad:#ff6b6b;--gold:#ffc83d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:20px 14px 90px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:.8rem;color:var(--muted);margin:10px 0 4px}
+input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+button{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);padding:10px 14px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.45}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button.on{background:var(--accent);border-color:var(--accent)}
+.rd{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:18px 0 8px}
+.g .lab{font-weight:600}
+.g .when{color:var(--muted);font-size:.82rem;margin-bottom:10px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick button{padding:14px 8px;font-size:1rem;overflow-wrap:anywhere}
+.pick button.win{background:var(--good);border-color:var(--good);color:#06281a}
+.pick button.lose{opacity:.5;text-decoration:line-through}
+.pick button.tbd{border-style:dashed;color:var(--muted);font-weight:400}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0b1126ee;border-top:1px solid var(--line);padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:center}
+.msg{font-size:.9rem;color:var(--muted)}
+.msg.ok{color:var(--good)}.msg.err{color:var(--bad)}
+.small{font-size:.82rem;color:var(--muted)}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Bracket admin</h1>
+  <p class="sub">Tap a team to mark the winner. Tap it again to clear. Then tap Save.</p>
+
+  <div class="card" id="setup">
+    <div class="small">One-time setup on this device. Your token is stored only in this browser.</div>
+    <label for="repo">GitHub repo (owner/name)</label>
+    <input id="repo" placeholder="yourname/family-brackets" autocapitalize="none" autocorrect="off">
+    <label for="tok">Access token</label>
+    <input id="tok" type="password" placeholder="github_pat_..." autocapitalize="none" autocorrect="off">
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="pri" id="connect">Connect</button>
+      <button id="forget">Forget token</button>
+    </div>
+    <div class="msg" id="setupmsg" style="margin-top:8px"></div>
+  </div>
+
+  <div id="app" style="display:none">
+    <div class="tabs" id="tabs"></div>
+    <div id="games"></div>
+  </div>
+</div>
+
+<div class="bar" id="bar" style="display:none">
+  <span class="msg" id="msg"></span>
+  <button id="copy">Copy JSON</button>
+  <button class="pri" id="save" disabled>Save changes</button>
+</div>
+
+<script>
+var DATA = null, SHA = null, evIdx = 0, dirty = false;
+var $ = function (id) { return document.getElementById(id); };
+function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
+
+function guessRepo() {
+  var m = /^([^.]+)\.github\.io$/.exec(location.hostname), p = location.pathname.split("/").filter(Boolean)[0];
+  return m && p ? m[1] + "/" + p : "";
+}
+$("repo").value = ls("bk_repo") || guessRepo();
+$("tok").value = ls("bk_tok") || "";
+
+function setMsg(t, cls) { var m = $("msg"); m.textContent = t || ""; m.className = "msg" + (cls ? " " + cls : ""); }
+function api(path, opts) {
+  opts = opts || {};
+  opts.headers = Object.assign({ Authorization: "Bearer " + $("tok").value.trim(), Accept: "application/vnd.github+json" }, opts.headers || {});
+  return fetch("https://api.github.com/repos/" + $("repo").value.trim() + path, opts);
+}
+function b64dec(s) { var b = atob(s.replace(/\n/g, "")), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new TextDecoder().decode(u); }
+function b64enc(s) { var u = new TextEncoder().encode(s), b = ""; for (var i = 0; i < u.length; i++) b += String.fromCharCode(u[i]); return btoa(b); }
+
+function connect() {
+  $("setupmsg").textContent = "Connecting…"; $("setupmsg").className = "msg";
+  api("/contents/data.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) {
+    if (r.status === 401 || r.status === 403) throw new Error("GitHub rejected the token. Check that it has Contents read and write access to this repo.");
+    if (r.status === 404) throw new Error("Couldn't find data.json in that repo. Check the repo name.");
+    if (!r.ok) throw new Error("GitHub error " + r.status);
+    return r.json();
+  }).then(function (j) {
+    DATA = JSON.parse(b64dec(j.content)); SHA = j.sha;
+    ls("bk_repo", $("repo").value.trim()); ls("bk_tok", $("tok").value.trim());
+    $("setup").style.display = "none"; $("app").style.display = ""; $("bar").style.display = "";
+    dirty = false; setMsg("Loaded"); render();
+  }).catch(function (e) { $("setupmsg").textContent = e.message; $("setupmsg").className = "msg err"; });
+}
+$("connect").onclick = connect;
+$("forget").onclick = function () { ls("bk_tok", null); $("tok").value = ""; $("setupmsg").textContent = "Token removed from this browser."; };
+
+function byId(ev) { var m = {}; ev.games.forEach(function (g) { m[g.id] = g; }); return m; }
+function slotTeam(slot, G) {
+  if (typeof slot === "string") return slot;
+  var f = G[slot.winnerOf]; return f && f.winner ? f.winner : null;
+}
+function clearInvalid(ev) {
+  var G = byId(ev), changed = true;
+  while (changed) {
+    changed = false;
+    ev.games.forEach(function (g) {
+      if (!g.winner) return;
+      var t = g.teams.map(function (s) { return slotTeam(s, G); });
+      if (t.indexOf(g.winner) < 0) { g.winner = ""; changed = true; }
+    });
+  }
+}
+
+function render() {
+  var tabs = $("tabs"); tabs.textContent = "";
+  DATA.events.forEach(function (ev, i) {
+    var b = h("button", i === evIdx ? "on" : "", (ev.emoji ? ev.emoji + " " : "") + ev.name);
+    b.onclick = function () { evIdx = i; render(); };
+    tabs.appendChild(b);
+  });
+  var ev = DATA.events[evIdx], G = byId(ev), box = $("games"); box.textContent = "";
+  ev.rounds.forEach(function (r, ri) {
+    var gs = ev.games.filter(function (g) { return g.round === ri; });
+    if (!gs.length) return;
+    box.appendChild(h("div", "rd", r.name + " · " + r.points + " pts"));
+    gs.forEach(function (g) {
+      var c = h("div", "card g");
+      c.appendChild(h("div", "lab", g.label || g.id));
+      if (g.when) c.appendChild(h("div", "when", g.when));
+      var row = h("div", "pick");
+      g.teams.forEach(function (s) {
+        var t = slotTeam(s, G);
+        var b = h("button", "", t || "TBD");
+        if (!t) { b.className = "tbd"; b.disabled = true; }
+        else if (g.winner === t) b.className = "win";
+        else if (g.winner) b.className = "lose";
+        b.onclick = function () { g.winner = (g.winner === t) ? "" : t; clearInvalid(ev); dirty = true; setMsg("Unsaved changes"); $("save").disabled = false; render(); };
+        row.appendChild(b);
+      });
+      c.appendChild(row);
+      box.appendChild(c);
+    });
+  });
+  $("save").disabled = !dirty;
+}
+
+$("copy").onclick = function () {
+  var t = JSON.stringify(DATA, null, 1);
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { setMsg("JSON copied", "ok"); }, function () { setMsg("Couldn't copy", "err"); });
+};
+
+$("save").onclick = function () {
+  $("save").disabled = true; setMsg("Saving…");
+  var body = { message: "Update winners (admin page)", content: b64enc(JSON.stringify(DATA, null, 1) + "\n"), sha: SHA };
+  api("/contents/data.json", { method: "PUT", body: JSON.stringify(body) }).then(function (r) {
+    if (r.status === 409 || r.status === 422) throw new Error("data.json changed on GitHub since you loaded it. Reload this page and try again.");
+    if (r.status === 401 || r.status === 403 || r.status === 404) throw new Error("GitHub wouldn't allow the save. The token needs Contents write access.");
+    if (!r.ok) throw new Error("GitHub error " + r.status);
+    return r.json();
+  }).then(function (j) {
+    SHA = j.content.sha; dirty = false; setMsg("Saved. The site updates in a minute or two.", "ok"); $("save").disabled = true;
+  }).catch(function (e) { setMsg(e.message, "err"); $("save").disabled = false; });
+};
+
+window.addEventListener("beforeunload", function (e) { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+if (ls("bk_tok") && ls("bk_repo")) connect();
+</script>
+</body>
+</html>
